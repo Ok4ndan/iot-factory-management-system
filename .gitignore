@@ -1,59 +1,59 @@
-# Python
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual Environment
-venv/
+# Virtual environments (at any level)
 .venv/
+venv/
 env/
+ENV/
 
-# Environment Variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# VS Code
+# IDE and editor settings
 .vscode/
+.idea/
+*.swp
+*.swo
 
-# OS files
+# Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Logs
+# Logs and temporary files
 *.log
-
-# Database / Local files
-*.bak
 *.tmp
+*.bak
+
+# Local databases and SQL Server data files
 *.db
 *.sqlite
 *.sqlite3
+*.db-shm
+*.db-wal
 *.mdf
 *.ldf
+*.ndf
 
-# Python testing / coverage
+# Test and coverage artifacts
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
 
-# Jupyter Notebook
+# Jupyter artifacts
 .ipynb_checkpoints/
 
+# Local datasets and generated data
+/data/
 
-# Dataset files
-data/
-data/raw/
-data/processed/
+# Common generated exports
 *.xlsx
 *.csv
-
-# Local database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Environment secrets
-.env.*
-!.env.example

@@ -1,88 +1,90 @@
 # IoT Factory Management System
 
-Web tabanlı IoT Fabrika Yönetim ve İzleme Sistemi.
+Web tabanlı IoT Fabrika Yönetim ve İzleme Sistemi. Proje; fabrika, üretim hattı, makine ve sensör bilgilerinin SQL Server üzerinde yönetilmesini ve web panelinden izlenmesini amaçlar.
 
-## 📌 Proje Hakkında
+## Özellikler
 
-Bu proje, fabrikalarda bulunan makineler ve bu makinelerden
-veri toplayan sensörlerin merkezi bir sistem üzerinden
-yönetilmesini ve izlenmesini amaçlamaktadır.
+- Dashboard üzerinde fabrika, makine, sensör ve alarm özetleri
+- Makine listesi ve makine durumlarının görüntülenmesi
+- Son sensör ölçümlerinin tablo ve grafik olarak gösterilmesi
+- Sensör seçerek geçmiş ölçümlerin tarih aralığına göre incelenmesi
+- Açık ve görülmüş alarmların listelenmesi
+- SQL Server bağlantı sağlık kontrolü
 
-Sistem sayesinde;
+## Teknolojiler
 
-- Fabrikalar ve üretim hatları yönetilebilecek,
+- Backend: Python, FastAPI, SQLAlchemy, pyodbc
+- Frontend: HTML, CSS, JavaScript, Chart.js
+- Veritabanı: Microsoft SQL Server (MSSQLLocalDB ile geliştirilmiştir)
+- Sürüm kontrolü: Git ve GitHub
 
-- Makineler takip edilebilecek,
-
-- Makinelere bağlı sensörler yönetilebilecek,
-
-- Sensörlerden gelen ölçüm verileri saklanabilecek,
-
-- Anormal ölçümler tespit edilebilecek,
-
-- Alarmlar görüntülenebilecek,
-
-- Makine bakım kayıtları tutulabilecek,
-
-- Ölçüm ve makine verileri analiz edilebilecek,
-
-- Veriler web arayüzü üzerinden kullanıcıya sunulabilecektir.
-
-## 🎯 Projenin Amacı
-
-IoT cihazlarından elde edilen endüstriyel verilerin
-ilişkisel bir veritabanında saklanması, yönetilmesi ve
-web arayüzü üzerinden kullanıcıya sunulması.
-
-## 🗄️ Veritabanı
-
-Projede en az 8 ilişkili tablo kullanılacaktır.
-
-Planlanan tablolar:
-
-- Factories
-- Production Lines
-- Machines
-- Sensors
-- Sensor Types
-- Measurements
-- Maintenance Records
-- Alerts
-
-## 📊 Gerçek Veri
-
-Projede rastgele oluşturulmuş örnek veriler yerine,
-gerçek bir IoT/endüstriyel veri seti kullanılacaktır.
-
-Kullanılacak veri seti ve kaynağı proje geliştirme
-sürecinde README dosyasına eklenecektir.
-
-## 🌐 Teknolojiler
-
-### Backend
-- Python 
-
-### Frontend
-- HTML
-- CSS
-
-### Database
-- Microsoft SQL Server
-
-### Version Control
-- Git
-- GitHub
-
-## 📁 Proje Yapısı
+## Proje yapısı
 
 ```text
-iot-factory-management-system/
-│
-├── backend/        # Python backend
-├── frontend/       # Web arayüzü
-├── database/       # SQL Server dosyaları
-├── docs/           # Proje dokümantasyonu
-│
-├── .gitignore
+.
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── requirements.txt
+│   └── routers/
+│       ├── dashboard.py
+│       └── sensors.py
+├── frontend/
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js
+├── database/
+│   └── SQL kurulum, veri ekleme ve view betikleri
+├── docs/reports/
+├── data/                 # Yerel veri setleri; Git tarafından izlenmez
 └── README.md
 ```
+
+## Kurulum
+
+### Gereksinimler
+
+- Python 3.12 veya uyumlu bir Python sürümü
+- Microsoft SQL Server / MSSQLLocalDB
+- Windows üzerinde Microsoft ODBC Driver 18 for SQL Server
+
+### Veritabanı
+
+`database/` klasöründeki SQL betiklerini proje veritabanına uygulayın. Backend ayarları şu an geliştirme ortamındaki yerel bağlantıyı kullanır:
+
+- Sunucu: `(localdb)\MSSQLLocalDB`
+- Veritabanı: `IoTFactoryManagement_v2`
+- Kimlik doğrulama: Windows Authentication
+
+Farklı bir SQL Server kullanıyorsanız `backend/database.py` içindeki `SERVER` ve `DATABASE` değerlerini kendi ortamınıza göre düzenleyin. Gerçek kullanıcı adı/parola veya gizli bağlantı bilgilerini Git'e eklemeyin.
+
+### Backend
+
+Proje kök dizininde:
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+API dokümantasyonu: `http://127.0.0.1:8000/docs`
+
+Sağlık kontrolü: `http://127.0.0.1:8000/api/health`
+
+### Frontend
+
+Yeni bir PowerShell penceresinde proje kök dizininden:
+
+```powershell
+cd frontend
+python -m http.server 5500
+```
+
+Arayüz: `http://127.0.0.1:5500`
+
+## Veri setleri
+
+Büyük veri setleri `data/` altında yerel olarak tutulur ve `.gitignore` nedeniyle GitHub'a gönderilmez. Projeyi klonlayan kişiler veri setlerini ayrıca edinmelidir.
